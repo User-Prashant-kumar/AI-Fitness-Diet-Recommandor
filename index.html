@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitAI - Your AI Fitness Coach</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Fit<span>AI</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="dashboard">Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="fitness-report">Fitness Report</a></li>
+                    <li><a href="#" class="nav-link" data-page="nutrition">Nutrition</a></li>
+                    <li><a href="#" class="nav-link" data-page="workouts">Workouts</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button id="login-btn" class="btn-auth">Login</button>
+                <button id="signup-btn" class="btn-auth">Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="container">
+                <h1>Transform Your Body With AI</h1>
+                <p class="tagline">FitAI combines artificial intelligence with fitness expertise to create personalized workout and nutrition plans that deliver real results.</p>
+                <a href="#" class="btn get-started-btn">Get Your Plan</a>
+                <a href="#" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+        
+        <div class="container">
+            <h2>Why Choose FitAI?</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>Personalized Plans</h3>
+                    <p>AI-generated workouts tailored to your goals and fitness level</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-utensils"></i>
+                    <h3>Smart Nutrition</h3>
+                    <p>Custom meal plans based on your preferences and dietary needs</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Progress Tracking</h3>
+                    <p>Monitor your improvements with detailed analytics and insights</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>AI Coaching</h3>
+                    <p>Adaptive recommendations that evolve as you progress</p>
+                </div>
+            </div>
+            
+            <h2>Live Free, Train Smart</h2>
+            <p>At FitAI, we believe fitness is about more than just physical transformation. It's about creating a lifestyle that allows you to live freely, with energy, confidence, and vitality. Our AI-powered approach helps you build sustainable habits that fit your unique lifestyle.</p>
+            
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Gym workout">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Healthy food">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Yoga and meditation">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard page pr thoda modify krna hai -->
+    <section id="dashboard" class="page">
+        <div class="container">
+            <h2>Your Fitness Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-weight"></i>
+                    <h3 id="current-weight">72.5 kg</h3>
+                    <p>Current Weight</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3 id="target-weight">68 kg</h3>
+                    <p>Target Weight</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-fire"></i>
+                    <h3 id="calories-today">1840</h3>
+                    <p>Calories Today</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-running"></i>
+                    <h3 id="workouts-week">4/5</h3>
+                    <p>Workouts This Week</p>
+                </div>
+            </div>
+            
+            <h2>Progress Analytics</h2>
+            <div class="chart-container">
+                <canvas id="progressChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="nutritionChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitness Report Page final -->
+    <section id="fitness-report" class="page">
+        <div class="container">
+            <h2>Create Your Personalized Fitness Report</h2>
+            <div class="form-container">
+                <form id="fitness-form">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" name="weight" step="0.1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" name="height" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="goal">Fitness Goal</label>
+                        <select id="goal" name="goal" required>
+                            <option value="">Select Goal</option>
+                            <option value="weight-loss">Weight Loss</option>
+                            <option value="muscle-gain">Muscle Gain</option>
+                            <option value="maintenance">Maintenance</option>
+                            <option value="toning">Toning</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="activity">Activity Level</label>
+                        <select id="activity" name="activity" required>
+                            <option value="">Select Activity Level</option>
+                            <option value="sedentary">Sedentary (little to no exercise)</option>
+                            <option value="light">Light (exercise 1-3 days/week)</option>
+                            <option value="moderate">Moderate (exercise 3-5 days/week)</option>
+                            <option value="active">Active (exercise 6-7 days/week)</option>
+                            <option value="very-active">Very Active (hard exercise daily)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="food">Food Preference</label>
+                        <select id="food" name="food" required>
+                            <option value="">Select Food Preference</option>
+                            <option value="veg">Vegetarian</option>
+                            <option value="non-veg">Non-Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="pescatarian">Pescatarian</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn">Generate My Fitness Report</button>
+                </form>
+            </div>
+            
+            <div id="report-results">
+                <!-- Report Section  -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Page -->
+    <section id="login" class="page">
+        <div class="container">
+            <div class="form-container">
+                <h2>Login to Your Account</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn">Login</button>
+                    <p>Don't have an account? <a href="#" id="go-to-signup">Sign up here</a></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signup Page -->
+    <section id="signup" class="page">
+        <div class="container">
+            <div class="form-container">
+                <h2>Create Your Account</h2>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-confirm">Confirm Password</label>
+                        <input type="password" id="signup-confirm" required>
+                    </div>
+                    
+                    <button type="submit" class="btn">Create Account</button>
+                    <p>Already have an account? <a href="#" id="go-to-login">Login here</a></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutrition Page -->
+    <section id="nutrition" class="page">
+        <div class="container">
+            <h2>Nutrition & Diet Plans</h2>
+            <p>Discover personalized meal plans tailored to your fitness goals and dietary preferences.</p>
+            
+            <div class="chart-container">
+                <canvas id="macroChart"></canvas>
+            </div>
+            
+            <div class="diet-plan">
+                <div class="plan-item">
+                    <h3>Breakfast</h3>
+                    <p>Oatmeal with berries and nuts</p>
+                    <p><strong>Calories:</strong> 350</p>
+                    <p><strong>Protein:</strong> 15g</p>
+                </div>
+                <div class="plan-item">
+                    <h3>Lunch</h3>
+                    <p>Grilled chicken salad with quinoa</p>
+                    <p><strong>Calories:</strong> 450</p>
+                    <p><strong>Protein:</strong> 35g</p>
+                </div>
+                <div class="plan-item">
+                    <h3>Dinner</h3>
+                    <p>Salmon with roasted vegetables</p>
+                    <p><strong>Calories:</strong> 500</p>
+                    <p><strong>Protein:</strong> 40g</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workouts Page -->
+    <section id="workouts" class="page">
+        <div class="container">
+            <h2>Your Workout Plans</h2>
+            <p>Access your personalized workout routines designed to help you reach your goals efficiently.</p>
+            
+            <div class="workout-plan">
+                <div class="plan-item">
+                    <h3>Monday: Upper Body</h3>
+                    <ul>
+                        <li>Bench Press: 3 sets x 8 reps</li>
+                        <li>Pull-ups: 3 sets x 10 reps</li>
+                        <li>Shoulder Press: 3 sets x 12 reps</li>
+                        <li>Bicep Curls: 3 sets x 15 reps</li>
+                    </ul>
+                </div>
+                <div class="plan-item">
+                    <h3>Wednesday: Lower Body</h3>
+                    <ul>
+                        <li>Squats: 4 sets x 8 reps</li>
+                        <li>Deadlifts: 3 sets x 6 reps</li>
+                        <li>Lunges: 3 sets x 12 reps</li>
+                        <li>Calf Raises: 4 sets x 15 reps</li>
+                    </ul>
+                </div>
+                <div class="plan-item">
+                    <h3>Friday: Full Body</h3>
+                    <ul>
+                        <li>Deadlifts: 3 sets x 8 reps</li>
+                        <li>Push-ups: 3 sets to failure</li>
+                        <li>Plank: 3 sets x 60 seconds</li>
+                        <li>Burpees: 3 sets x 10 reps</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 FitAI - AI Fitness Coaching Platform. All rights reserved.</p>
+            <p>Disclaimer: This tool provides general fitness recommendations. Consult with a healthcare professional before starting any new fitness or nutrition program.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
